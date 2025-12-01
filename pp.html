@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Manderouch</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #ffeef5;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .cell {
+            width: 80px;
+            height: 80px;
+            background: #ffeef5;
+            border: 2px solid #ff6fa8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #4fa3ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #72b8ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>XO</h1>
+        <div class="grid" id="grid"></div>
+        <p id="status">Player ❤️'s turn</p>
+        <a href="index.html" class="btn">⬅ arg3 ll page lo5ra</a>
+    </div>
+    <script>
+        let board = Array(9).fill(null), current = '❤️';
+        const grid = document.getElementById('grid');
+        for (let i = 0; i < 9; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.onclick = () => play(i);
+            grid.appendChild(cell);
+        }
+        function play(i) {
+            if (!board[i]) {
+                board[i] = current;
+                grid.children[i].textContent = current;
+                if (checkWin()) {
+                    document.getElementById('status').textContent = `${current} ya7 reb7et!`;
+                    return;
+                }
+                current = current === '❤️' ? '❌' : '❤️';
+                document.getElementById('status').textContent = `Player ${current}'s turn`;
+            }
+        }
+        function checkWin() {
+            const wins = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+            return wins.some(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]);
+        }
+
+        const robot = document.createElement('div');
+        setTimeout(() => (robot.style.transform = 'translateY(0)'), 300);
+        alert('nader 9alek nhebek');
+
+
+        robot.style.animation = 'robot-move 2s infinite';
+
+
+        // Robot moves and speaks
+        setInterval(() => {
+            const x = Math.random() * (window.innerWidth - 60);
+            const y = Math.random() * (window.innerHeight - 60);
+            robot.style.transition = 'left 1s, top 1s';
+            robot.style.position = 'absolute';
+            robot.style.left = x + 'px';
+            robot.style.top = y + 'px';
+
+
+            // Random phrases
+            const messages = [
+                "Waaaa 9atousss 💕",
+                "a7la eya",
+                "cutie patootie",
+                "nhebekkkkk! 🤖",
+                "Your boyfriend loves you ",
+                "Rasek kbir 😘"
+            ];
+
+
+            const bubble = document.createElement('div');
+            bubble.textContent = messages[Math.floor(Math.random() * messages.length)];
+            bubble.style.position = 'absolute';
+            bubble.style.padding = '8px 14px';
+            bubble.style.background = 'white';
+            bubble.style.borderRadius = '15px';
+            bubble.style.boxShadow = '0 4px 10px rgba(0,0,0,0.1)';
+            bubble.style.fontSize = '0.9rem';
+            bubble.style.left = (x + 40) + 'px';
+            bubble.style.top = (y - 10) + 'px';
+            bubble.style.opacity = '0';
+            bubble.style.transition = 'opacity 0.4s';
+
+
+            document.body.appendChild(bubble);
+            setTimeout(() => (bubble.style.opacity = '1'), 50);
+            setTimeout(() => bubble.remove(), 2000);
+        }, 3000); (() => {
+            const x = Math.random() * (window.innerWidth - 60);
+            const y = Math.random() * (window.innerHeight - 60);
+            robot.style.transition = 'left 1s, top 1s';
+            robot.style.position = 'absolute';
+            robot.style.left = x + 'px';
+            robot.style.top = y + 'px';
+        }, 3000);
+
+
+        document.body.appendChild(robot);
+    </script>
+</body>
+
+</html>
